@@ -7,6 +7,7 @@ dependencies {
     paperweight.paperDevBundle("26.4.1.build.+")
 
     compileOnly(project(":libraries:packets:packets-api"))
+    compileOnly("net.kyori:adventure-text-serializer-ansi:5.2.0")
 
     testImplementation(project(":libraries:packets"))
     testImplementation(project(":libraries:packets:packets-api"))
