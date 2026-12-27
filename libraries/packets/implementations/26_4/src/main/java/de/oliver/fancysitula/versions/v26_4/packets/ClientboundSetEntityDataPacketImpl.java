@@ -468,6 +468,10 @@ public class ClientboundSetEntityDataPacketImpl extends FS_ClientboundSetEntityD
                     };
                 }
 
+                // Guard against unresolved registry/variant strings crashing Netty encoder with ClassCastException.
+                if (vanillaValue instanceof String && !accessor.serializer().equals(net.minecraft.network.syncher.EntityDataSerializers.STRING)) {
+                    continue;
+                }
                 dataValues.add(SynchedEntityData.DataValue.create(accessor, vanillaValue));
             } catch (ClassNotFoundException | NoSuchFieldException | IllegalAccessException e) {
                 e.printStackTrace();

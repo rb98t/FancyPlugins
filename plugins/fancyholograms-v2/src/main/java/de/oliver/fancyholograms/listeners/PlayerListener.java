@@ -109,7 +109,7 @@ public final class PlayerListener implements Listener {
 
         Player player = event.getPlayer();
 
-        Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
+        player.getScheduler().runDelayed(this.plugin, task -> {
             if (!player.isOnline())
                 return;
 
@@ -118,7 +118,7 @@ public final class PlayerListener implements Listener {
                     hologram.refreshHologram(player);
                 }
             });
-        }, 1L);
+        }, null, 1L);
     }
 
 }

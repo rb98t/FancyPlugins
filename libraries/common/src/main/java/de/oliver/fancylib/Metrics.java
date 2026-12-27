@@ -101,7 +101,19 @@ public class Metrics {
                         enabled,
                         this::appendPlatformData,
                         this::appendServiceData,
-                        submitDataTask -> Bukkit.getScheduler().runTask(plugin, submitDataTask),
+                        submitDataTask -> {
+                            boolean isFolia = false;
+                            try {
+                                Class.forName("io.papermc.paper.threadedregions.RegionizedServer");
+                                isFolia = true;
+                            } catch (ClassNotFoundException ignored) {
+                            }
+                            if (isFolia) {
+                                Bukkit.getGlobalRegionScheduler().execute(plugin, submitDataTask);
+                            } else {
+                                Bukkit.getScheduler().runTask(plugin, submitDataTask);
+                            }
+                        },
                         plugin::isEnabled,
                         (message, error) -> this.plugin.getLogger().log(Level.WARNING, message, error),
                         (message) -> this.plugin.getLogger().log(Level.INFO, message),

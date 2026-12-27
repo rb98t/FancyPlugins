@@ -29,12 +29,12 @@ public class ClientboundAddEntityPacketImpl extends FS_ClientboundAddEntityPacke
                 x,
                 y,
                 z,
-                AngelConverter.degreesToVanillaByte(pitch),
-                AngelConverter.degreesToVanillaByte(yaw),
+                pitch,
+                yaw,
                 vanillaType,
                 data,
                 new Vec3(velocityX, velocityY, velocityZ),
-                AngelConverter.degreesToVanillaByte(headYaw)
+                headYaw
         );
     }
 
